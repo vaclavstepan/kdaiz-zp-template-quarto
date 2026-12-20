@@ -726,11 +726,12 @@ def case_edge(tmp, c):
         # seznam literatury bez ::: {#refs}: nadpis „Literatura“ a položka v obsahu
         c.lacks(t, "Bibliografie", "PDF (nadpis seznamu literatury)")
         c.check("Literatura" in outline_titles(proj / "doc.pdf"), "seznam literatury chybí v záložkách PDF")
-    # polytonická řečtina (babel ji zná pod jiným jménem)
-    proj, f = edge_project(tmp, "edge-greek", body="Text [λόγος]{lang=el-polyton}.")
+    # úsek v jazyce psaném jiným písmem než latinkou: upozornění na písmo; v čistém TinyTeX
+    # musí Quarto doinstalovat babel-russian a dělení slov
+    proj, f = edge_project(tmp, "edge-cyrillic", body="Text [слово]{lang=ru}.")
     rc, log = render(proj, "kdaiz-pdf", file=f)
-    ok(rc, log, f"lang=el-polyton skončilo chybou {rc}")
-    c.contains(log, "jiným písmem než latinkou", "log (řečtina)")
+    ok(rc, log, f"lang=ru skončilo chybou {rc}")
+    c.contains(log, "jiným písmem než latinkou", "log (ruština)")
     # dokument v podadresáři, autor zapsaný jako v Quartu, víceřádkové údaje
     def shapes(y):
         y = y.replace('author: "Jan Novák"', 'author:\n    - name: "Jan Novák"')
