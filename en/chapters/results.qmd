@@ -1,0 +1,7 @@
+# Results {#sec-results}
+
+The results and their description go here. The methods and instruments
+used to obtain them are described in @sec-methods. The discussion of the
+results (why things worked or did not, how they fit into the context, and
+what should be done better or differently next time) follows in
+@sec-discussion.

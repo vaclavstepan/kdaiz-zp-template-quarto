@@ -1,0 +1,11 @@
+# Discussion {#sec-discussion}
+
+Well, it worked, but…
+
+Mark a paragraph written in a language other than that of the thesis with
+the `lang` attribute. The PDF then hyphenates it correctly and screen readers read it
+in the right language:
+
+::: {lang=cs}
+Tento odstavec je napsaný česky a je tak také označený.
+:::

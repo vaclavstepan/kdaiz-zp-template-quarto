@@ -1,0 +1,44 @@
+---
+title: "Výpočet zeslabení svazku"
+jupyter: python3
+---
+
+Notebook počítá relativní intenzitu úzkého svazku za stíněním podle
+vztahu $I(x) = I_0 \, \mathrm{e}^{-\mu x}$.
+
+```{python}
+#| label: fig-zeslabeni
+#| fig-cap: "Relativní intenzita svazku v závislosti na tloušťce stínění."
+#| fig-alt: "Tři klesající exponenciální křivky relativní intenzity od 1 k nule pro součinitele zeslabení 0,2, 0,5 a 1,0 na centimetr; čím větší součinitel, tím rychlejší pokles."
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
+
+x = np.linspace(0, 10, 200)
+fig, ax = plt.subplots(figsize=(6, 3.6))
+for mu, ls in [(0.2, "-"), (0.5, "--"), (1.0, ":")]:
+    ax.plot(x, np.exp(-mu * x), ls, color="#0065BD",
+            label=f"μ = {mu:.1f} cm⁻¹".replace(".", ","))
+# desetinná čárka i na osách
+ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
+ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
+ax.set_xlabel("tloušťka stínění x [cm]")
+ax.set_ylabel("relativní intenzita I/I₀")
+ax.set_xlim(0, 10)
+ax.set_ylim(0, 1.05)
+ax.grid(alpha=0.3)
+ax.legend(frameon=False)
+plt.show()
+```
+
+```{python}
+#| label: tbl-zeslabeni
+#| tbl-cap: "Relativní intenzita za stíněním tloušťky 5 cm."
+#| echo: true
+from IPython.display import Markdown, display
+
+radky = ["| μ [cm⁻¹] | I/I₀ |", "|---:|---:|"]
+for mu in (0.2, 0.5, 1.0):
+    radky.append(f"| {mu:.1f} | {np.exp(-mu * 5):.3f} |".replace(".", ","))
+display(Markdown("\n".join(radky)))
+```

@@ -1,0 +1,19 @@
+# Doplňková data {.appendix #sec-priloha-a}
+
+Kapitoly s třídou `.appendix` jsou přílohy a číslují se písmeny
+(v PDF, na webu i ve Wordu).
+Na přílohu se odkazuje s vlastním slovem, například
+příloha [-@sec-priloha-a].
+
+# Seznam elektronických příloh {.appendix #sec-elektronicke-prilohy}
+
+<!-- KOS soubory po vložení přejmenuje (MP ČVUT V05 čl. 5.2): u každé přílohy
+popište obsah, podle kterého ji půjde poznat. Nejvýše 50 souborů včetně PDF
+práce, celkem nejvýše 1 GB (čl. 2.4). Přílohy se po obhajobě zveřejní spolu
+s prací (čl. 9.5); odklad zpřístupnění práce platí i pro ně (čl. 4.3). Tento
+komentář se do práce nevytiskne. -->
+
+| soubor           | popis                                        |
+|:-----------------|:---------------------------------------------|
+| `data.zip`       | naměřená data ve formátu CSV                 |
+| `notebooky.zip`  | notebooky s výpočty                          |

@@ -1,0 +1,11 @@
+# Supplementary Data {#sec-appendix-a}
+
+Appendices are lettered (Appendix A, B, …). Cross-references to appendices
+work the same way as to chapters: @sec-appendix-a.
+
+| quantity                 | value        |
+|:-------------------------|-------------:|
+| shield thickness         | 5\ cm        |
+| attenuation coefficient  | 0.5\ cm^−1^  |
+
+: An example table in an appendix. {#tbl-appendix}

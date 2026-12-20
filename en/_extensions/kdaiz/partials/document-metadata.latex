@@ -1,0 +1,23 @@
+$--
+$-- KDAIZ: tagované PDF 2.0 (přístupnost podle PDF/UA-2, best effort) bez prohlášení
+$-- o shodě se standardem. Prohlášení (pdfstandard v XMP) se zapíše, jen pokud si ho
+$-- uživatel výslovně vyžádá klíčem pdf-standard. Nepovinně MathML struktura vzorců
+$-- (kdaiz: mathml: true).
+$--
+\DocumentMetadata{
+$if(pdfstandard.version)$
+  pdfversion=$pdfstandard.version$,
+$else$
+  pdfversion=2.0,
+$endif$
+$if(pdfstandard.standards)$
+  pdfstandard={$for(pdfstandard.standards)$$it$$sep$,$endfor$},
+$endif$
+  tagging=on,
+$if(kdaiz-mathml)$
+  tagging-setup={math/setup=mathml-SE},
+$endif$
+$if(lang)$
+  lang=$lang$,
+$endif$
+  xmp=true}

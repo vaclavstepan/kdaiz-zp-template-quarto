@@ -1,0 +1,14 @@
+# Závěr {#sec-zaver}
+
+Náhodný čtenář nejspíš nebude mít čas číst celou práci, proto tu shrneme,
+co vyšlo a jak to splňuje cíle práce. Mohou tu být odkazy zpátky do textu,
+ale je to krátká textová část.
+
+V závěru byste měli svou práci zhodnotit jako autor. Závěr by měl obsahovat:
+
+- shrnutí výsledků, ke kterým autor dospěl,
+- přínos autora práce k řešené problematice (co je v práci původní),
+- zhodnocení, zda byly splněny cíle práce, a využitelnosti dosažených výsledků,
+- možné pokračování práce (další náměty pro řešení v dané oblasti).
+
+Podle doporučení KDAIZ má závěr zpravidla 1–2 strany.

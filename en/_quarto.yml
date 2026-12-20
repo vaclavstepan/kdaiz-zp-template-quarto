@@ -1,0 +1,41 @@
+# KDAIZ FJFI CTU in Prague thesis written in English – project settings.
+# Fill in the thesis details (title, author, supervisor, abstracts…) in prace.yml.
+project:
+  type: book
+  output-dir: _output
+
+book:
+  # Title and author for the website; PDF, EPUB and Word use the details from prace.yml.
+  title: "Title in English"
+  author: "First Name Last Name"
+  output-file: thesis
+  chapters:
+    - index.qmd            # list of abbreviations and introduction
+    - chapters/theory.qmd
+    - chapters/methods.qmd
+    - chapters/results.qmd
+    - chapters/discussion.qmd
+    - chapters/conclusion.qmd
+    - chapters/references.qmd
+  appendices:
+    - appendices/appendix-a.qmd
+    - appendices/electronic-attachments.qmd
+
+metadata-files:
+  - prace.yml
+
+lang: en
+crossref:
+  appendix-title: "Appendix"   # website, EPUB and Word: "Appendix A — …"
+bibliography: literatura.bib   # Zotero export (Better BibTeX, "Keep updated")
+# lof: true                # list of figures after the contents (PDF and Word)
+# lot: true                # list of tables after the contents (PDF and Word)
+
+# EPUB and Word switch the citation style to English automatically (lang: en);
+# the website builds its reference page separately and needs the style here.
+format:
+  kdaiz-pdf: default       # main output: the PDF submitted to KOS
+  kdaiz-html:              # website
+    csl: _extensions/kdaiz/csl/iso690-author-date-en.csl
+  kdaiz-epub: default      # e-readers
+  kdaiz-docx: default      # Word (e.g. for comments from your supervisor)

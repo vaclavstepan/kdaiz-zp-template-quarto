@@ -1,0 +1,36 @@
+# Závěrečná práce KDAIZ FJFI ČVUT v Praze – nastavení projektu.
+# Údaje o práci (název, autor, vedoucí, abstrakty…) vyplňte v souboru prace.yml.
+project:
+  type: book
+  output-dir: _output
+
+book:
+  # Název a autor pro web; v PDF, EPUB a Wordu se použijí údaje z prace.yml.
+  title: "Název práce v češtině"
+  author: "Jméno Příjmení"
+  output-file: prace
+  chapters:
+    - index.qmd            # seznam zkratek a úvod
+    - kapitoly/teorie.qmd
+    - kapitoly/metody.qmd
+    - kapitoly/vysledky.qmd
+    - kapitoly/diskuze.qmd
+    - kapitoly/zaver.qmd
+    - kapitoly/literatura.qmd
+  appendices:
+    - prilohy/priloha-a.qmd
+    - prilohy/elektronicke-prilohy.qmd
+
+metadata-files:
+  - prace.yml
+
+lang: cs                   # práce psaná anglicky: začněte raději variantou /en
+bibliography: literatura.bib   # export ze Zotera (Better BibTeX, „Keep updated“)
+# lof: true                # seznam obrázků za obsahem (PDF a Word)
+# lot: true                # seznam tabulek za obsahem (PDF a Word)
+
+format:
+  kdaiz-pdf: default       # hlavní výstup: PDF k odevzdání do KOS
+  kdaiz-html: default      # web
+  kdaiz-epub: default      # čtečky
+  kdaiz-docx: default      # Word (např. pro připomínky vedoucího)

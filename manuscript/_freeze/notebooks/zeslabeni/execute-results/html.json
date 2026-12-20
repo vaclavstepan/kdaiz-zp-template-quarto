@@ -1,0 +1,12 @@
+{
+  "hash": "e8decbc69fe608152214ef0ec4e03d8d",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Výpočet zeslabení svazku\"\njupyter: python3\n---\n\nNotebook počítá relativní intenzitu úzkého svazku za stíněním podle\nvztahu $I(x) = I_0 \\, \\mathrm{e}^{-\\mu x}$.\n\n::: {#cell-fig-zeslabeni .cell execution_count=1}\n``` {}\n#| label: fig-zeslabeni\n#| fig-cap: Relativní intenzita svazku v závislosti na tloušťce stínění.\n#| fig-alt: Tři klesající exponenciální křivky relativní intenzity od 1 k nule pro součinitele zeslabení 0,2, 0,5 a 1,0 na centimetr; čím větší součinitel, tím rychlejší pokles.\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom matplotlib.ticker import FuncFormatter\n\nx = np.linspace(0, 10, 200)\nfig, ax = plt.subplots(figsize=(6, 3.6))\nfor mu, ls in [(0.2, \"-\"), (0.5, \"--\"), (1.0, \":\")]:\n    ax.plot(x, np.exp(-mu * x), ls, color=\"#0065BD\",\n            label=f\"μ = {mu:.1f} cm⁻¹\".replace(\".\", \",\"))\n# desetinná čárka i na osách\nax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f\"{v:g}\".replace(\".\", \",\")))\nax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f\"{v:.1f}\".replace(\".\", \",\")))\nax.set_xlabel(\"tloušťka stínění x [cm]\")\nax.set_ylabel(\"relativní intenzita I/I₀\")\nax.set_xlim(0, 10)\nax.set_ylim(0, 1.05)\nax.grid(alpha=0.3)\nax.legend(frameon=False)\nplt.show()\n```\n\n::: {.cell-output .cell-output-display}\n![Relativní intenzita svazku v závislosti na tloušťce stínění.](zeslabeni_files/figure-html/fig-zeslabeni-output-1.png){#fig-zeslabeni width=524 height=332 fig-alt='Tři klesající exponenciální křivky relativní intenzity od 1 k nule pro součinitele zeslabení 0,2, 0,5 a 1,0 na centimetr; čím větší součinitel, tím rychlejší pokles.'}\n:::\n:::\n\n\n::: {#tbl-zeslabeni .cell tbl-cap='Relativní intenzita za stíněním tloušťky 5 cm.' execution_count=2}\n``` {}\n#| label: tbl-zeslabeni\n#| tbl-cap: Relativní intenzita za stíněním tloušťky 5 cm.\n#| echo: true\nfrom IPython.display import Markdown, display\n\nradky = [\"| μ [cm⁻¹] | I/I₀ |\", \"|---:|---:|\"]\nfor mu in (0.2, 0.5, 1.0):\n    radky.append(f\"| {mu:.1f} | {np.exp(-mu * 5):.3f} |\".replace(\".\", \",\"))\ndisplay(Markdown(\"\\n\".join(radky)))\n```\n\n::: {.cell-output .cell-output-display .cell-output-markdown}\n| μ [cm⁻¹] | I/I₀ |\n|---:|---:|\n| 0,2 | 0,368 |\n| 0,5 | 0,082 |\n| 1,0 | 0,007 |\n:::\n:::\n\n\n",
+    "supporting": [
+      "zeslabeni_files/figure-html"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

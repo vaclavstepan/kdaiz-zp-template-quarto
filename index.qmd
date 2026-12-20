@@ -1,0 +1,25 @@
+# Seznam zkratek {.unnumbered}
+
+<!-- Seznam zkratek a symbolů je nepovinný. Nepotřebujete-li ho, smažte tento
+     nadpis i tabulku; soubor index.qmd pak začne rovnou úvodem. -->
+
+| Zkratka | Význam                                                    |
+|:--------|:----------------------------------------------------------|
+| ČVUT    | České vysoké učení technické v Praze                      |
+| FJFI    | Fakulta jaderná a fyzikálně inženýrská                    |
+| KDAIZ   | Katedra dozimetrie a aplikace ionizujícího záření         |
+| KOS     | Komponenta studium (informační systém ČVUT)               |
+
+# Úvod {.unnumbered #sec-uvod}
+
+Úvod poskytuje základní informace o obsahu práce: vymezení tématu a důvod
+jeho výběru, cíl nebo cíle práce, stručný nástin postupu a předpoklady
+či omezení práce. Má být stručný a výstižný a postupovat od obecného
+ke konkrétnímu. Podle doporučení KDAIZ zabere zpravidla jednu stranu
+a nedělí se na podkapitoly.
+
+Spolu se závěrem se úvod doporučuje psát až po dokončení celé práce.
+
+Na úvod se lze odkázat odkazem s vlastním textem, například
+[v úvodu](#sec-uvod); nečíslovaný nadpis totiž nemá číslo, na které by
+mohl ukazovat odkaz `@sec-uvod`.

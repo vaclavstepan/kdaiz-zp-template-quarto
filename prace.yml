@@ -1,0 +1,82 @@
+# Údaje o závěrečné práci. Z nich se sestaví titulní list a strany s abstrakty.
+# Titulní list obsahuje přesně údaje z metodického pokynu ČVUT_MP_2023_06_V05
+# čl. 11.2 a), strany s abstrakty údaje podle čl. 11.2 d) a Bílé knihy FJFI
+# (Zásady studia čl. 7 odst. 6); kde se liší, řídí se šablona metodickým pokynem.
+# Při překladu do PDF šablona hlásí, co chybí nebo je příliš krátké či dlouhé.
+kdaiz:
+  type: bp                 # bp = bakalářská práce, dp = diplomová práce, vu = výzkumný úkol
+
+  title-cs: "Název práce v češtině"
+  title-en: "Title in English"
+  # subtitle-cs: "Případný podnázev"
+  # subtitle-en: "Optional subtitle"
+
+  # Jméno a příjmení (MP V05 čl. 11.2 a)); akademické tituly podle zvyklosti.
+  author: "Jméno Příjmení"
+  supervisor:
+    name: "Ing. Jméno Příjmení, Ph.D."
+    workplace: "KDAIZ FJFI ČVUT v Praze"
+  consultants:             # nepovinné, i víc; jsou na stranách s abstraktem, ne na titulním listu
+    - name: "Ing. Jméno Příjmení, Ph.D."
+      workplace: "KDAIZ FJFI ČVUT v Praze"
+
+  # Studijní program a specializace přesně podle KOS. Programy KDAIZ:
+  # Jaderné inženýrství (specializace Aplikovaná fyzika ionizujícího záření,
+  # Radioaktivita v životním prostředí), Radiologická technika (bez specializace),
+  # Radiologická fyzika (bez specializace), Vyřazování jaderných zařízení z provozu.
+  programme-cs: "Jaderné inženýrství"
+  specialisation-cs: "Aplikovaná fyzika ionizujícího záření"
+  # Anglické názvy (také podle KOS) patří na anglickou stranu s abstraktem.
+  # Má-li program specializaci, uveďte ji v obou jazycích (na titulním listu je
+  # povinná, MP V05 čl. 11.2 a)); nemá-li program specializace, řádky
+  # specialisation-cs a specialisation-en smažte.
+  programme-en: "Nuclear Engineering"
+  specialisation-en: "Applied Physics of Ionizing Radiation"
+
+  year: 2026               # rok vytvoření práce (povinný údaj na titulním listu)
+
+  # Klíčová slova: česky alespoň 20 znaků, anglicky alespoň 30, nejvýše 1000.
+  keywords-cs: [dozimetrie, ionizující záření, zeslabení svazku]
+  keywords-en: [dosimetry, ionizing radiation, beam attenuation]
+
+  # Abstrakt: 150 až 4000 znaků v každém jazyce, bez citací, obrázků a tabulek.
+  # Šablona počítá znaky včetně mezer; jednotky a vzorce v LaTeXu počítá jen přibližně.
+  abstract-cs: |
+    Abstrakt v češtině je krátký textový souhrn práce: čím se práce zabývá,
+    jaké metody byly použity, jaké jsou hlavní výsledky a co z nich plyne.
+    Neobsahuje odkazy na literaturu, obrázky, tabulky ani zkratky bez vysvětlení.
+  abstract-en: |
+    The English abstract is a short summary of the thesis: its subject,
+    the methods used, the main results and what follows from them. It contains
+    no citations, figures, tables or unexplained abbreviations.
+
+  acknowledgements: |
+    Děkuji vedoucímu práce za cenné rady a trpělivost.
+    Tento výzkum byl podpořen …
+
+  # Nepovinné, ale doporučené prohlášení o využití nástrojů umělé inteligence přímo
+  # v práci (které nástroje, k čemu a ve kterých částech; MP č. 2/2024 čl. 6.4).
+  # Slouží i jako seznam použitého softwaru podle Rámcových pravidel používání UI
+  # na ČVUT (čl. 4.1). Bez něj se má za to, že jste nástroje UI nepoužili (čl. 6.4),
+  # proto ho při použití UI uveďte. Povinné prohlášení podepisujete v KOS.
+  # ai-statement: |
+  #   Při přípravě této práce jsem použil(a) nástroj … (verze …) k přeformulování
+  #   vlastního textu v kapitolách 1 a 2 a k návrhu osnovy kapitoly 3. Všechny
+  #   výstupy jsem zkontroloval(a) a za obsah práce plně odpovídám.
+
+  # Zadání stažené z KOS (stačí prostá kopie), za ním případné změnové formuláře.
+  # U výzkumného úkolu jeho zadání (není v KOS, odevzdává se na sekretariátu
+  # katedry), nebo řádek smažte.
+  assignment:
+    - dokumenty/zadani.pdf
+    # - dokumenty/zmenovy-formular.pdf
+  # Prohlášení o samostatném zpracování a použití nástrojů UI, podepsané a stažené z KOS.
+  # U výzkumného úkolu vlastní podepsané prohlášení (KOS ho negeneruje); Zásady studia
+  # FJFI čl. 7 odst. 7 ho vyžadují i u VÚ.
+  declaration: dokumenty/prohlaseni.pdf
+
+  # Tištěná verze musí být obsahově shodná s PDF v KOS (MP ČVUT V05 čl. 5.5, 5.6 b)):
+  # tiskněte totéž PDF, které nahrajete do KOS.
+  print: false             # true = verze pro tisk: oboustranně, vazební okraj, černé odkazy
+  mathml: false            # true = přístupnější vzorce v PDF (MathML), překlad je pomalejší
+  final: false             # true = PDF k odevzdání: nedostatek podle MP ČVUT V05 render zastaví

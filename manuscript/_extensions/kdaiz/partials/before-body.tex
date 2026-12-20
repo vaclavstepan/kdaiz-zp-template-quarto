@@ -1,0 +1,100 @@
+$-- KDAIZ: titulní list, zadání, prohlášení, poděkování a strany s abstrakty.
+$-- Stránky se počítají od titulního listu (arabsky); číslo je vidět až od Obsahu.
+$-- Údaje připravuje filtr kdaiz.lua z metadat `kdaiz:` (viz prace.yml).
+$--
+$-- Všechny úvodní strany (i ty, na které přeteče dlouhý abstrakt) jsou bez čísla.
+\pagestyle{empty}
+$-- ===== Titulní list (MP ČVUT V05 čl. 11.2 a), v jazyce práce) =====
+$-- Jen údaje vyjmenované v čl. 11.2 a): ČVUT, fakulta a katedra, logo, druh práce,
+$-- název (a podnázev), autor, vedoucí, studijní program a specializace, rok vytvoření.
+$-- Konzultanti a pracoviště jsou jen na stranách s abstraktem; akademický rok se neuvádí.
+\begingroup
+\thispagestyle{empty}
+\tagpdfsetup{table/tagging=presentation}
+$-- mezery se při dlouhém názvu zmenší, aby se vše vešlo na stranu
+\vspace*{-10mm}
+\begin{center}
+{\Large\bfseries\MakeUppercase{$quarto.language.kdaiz-university$}\\[1.5ex] $quarto.language.kdaiz-faculty$\par}
+\vspace{3mm minus 2mm}
+{\large\bfseries $quarto.language.kdaiz-department$\par}
+\vspace{10mm minus 7mm}
+\includegraphics[width=58mm,alt={$quarto.language.kdaiz-logo-alt$}]{$kdaiz-logo$}\par
+\vspace{12mm minus 9mm}
+{\Huge\bfseries\MakeUppercase{$if(kdaiz-type-dp)$$quarto.language.kdaiz-type-dp$$elseif(kdaiz-type-vu)$$quarto.language.kdaiz-type-vu$$else$$quarto.language.kdaiz-type-bp$$endif$}\par}
+\vspace{15mm minus 11mm}
+{\Large\bfseries $kdaiz.title$\par}
+$if(kdaiz.subtitle)$
+\vspace{4mm minus 2mm}
+{\large $kdaiz.subtitle$\par}
+$endif$
+\end{center}
+\vfill
+{\large
+\noindent\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\linewidth}@{}}
+$quarto.language.kdaiz-author$: & $kdaiz.author$\\
+$quarto.language.kdaiz-supervisor$: & $kdaiz.supervisor.name$\\
+$quarto.language.kdaiz-programme$: & $kdaiz.programme$\\
+$if(kdaiz.specialisation)$
+$quarto.language.kdaiz-specialisation$: & $kdaiz.specialisation$\\
+$endif$
+$quarto.language.kdaiz-year$: & $kdaiz.year$
+\end{tabular}\par}
+\endgroup
+\kdaizclear
+$--
+$-- ===== Zadání (+ změnový formulář) a prohlášení z KOS =====
+$for(kdaiz.assignment)$
+$if(it.missing)$
+\kdaizplaceholder{$quarto.language.kdaiz-assignment-alt$}{$if(kdaiz-type-vu)$$quarto.language.kdaiz-placeholder-assignment-vu$$else$$quarto.language.kdaiz-placeholder-assignment$$endif$}{$it.display$}
+$else$
+\includepdf[pages=-,alt={$quarto.language.kdaiz-assignment-alt$}]{$it.path$}
+$endif$
+$endfor$
+$if(kdaiz.assignment)$
+\kdaizclear
+$endif$
+$for(kdaiz.declaration)$
+$if(it.missing)$
+\kdaizplaceholder{$quarto.language.kdaiz-declaration-alt$}{$if(kdaiz-type-vu)$$quarto.language.kdaiz-placeholder-declaration-vu$$else$$quarto.language.kdaiz-placeholder-declaration$$endif$}{$it.display$}
+$else$
+\includepdf[pages=-,alt={$quarto.language.kdaiz-declaration-alt$}]{$it.path$}
+$endif$
+$endfor$
+$if(kdaiz.declaration)$
+\kdaizclear
+$endif$
+$--
+$-- ===== Prohlášení o využití AI (nepovinné, doporučené MP ČVUT 2/2024 čl. 6.4) a poděkování =====
+$if(kdaiz.ai-statement)$
+\thispagestyle{empty}
+\noindent\textbf{$quarto.language.kdaiz-ai-statement$}\par\medskip
+$kdaiz.ai-statement$
+\par
+$if(kdaiz.acknowledgements)$
+$else$
+\kdaizclear
+$endif$
+$endif$
+$if(kdaiz.acknowledgements)$
+\thispagestyle{empty}
+\null\vfill
+\noindent\textbf{$quarto.language.kdaiz-acknowledgements$}\par\medskip
+$kdaiz.acknowledgements$
+\begin{flushright}$kdaiz.author$\end{flushright}
+\kdaizclear
+$endif$
+$--
+$-- ===== Strany s abstrakty (MP ČVUT V05 čl. 11.2 d)), první v jazyce práce =====
+$-- Program akreditovaný v češtině: česky i anglicky. Program akreditovaný v angličtině
+$-- (programme-lang: en): anglicky, česky jen u práce psané česky (kdaiz-abstract-cs).
+$if(kdaiz-lang-en)$
+${ kdaiz-abstract-en.tex() }
+$if(kdaiz-abstract-cs)$
+${ kdaiz-abstract-cs.tex() }
+$endif$
+$else$
+${ kdaiz-abstract-cs.tex() }
+${ kdaiz-abstract-en.tex() }
+$endif$
+$-- Od Obsahu dál se čísla stránek zobrazují.
+\pagestyle{plain}

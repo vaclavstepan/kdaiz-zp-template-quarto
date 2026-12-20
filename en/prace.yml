@@ -1,0 +1,91 @@
+# Thesis details. They are used for the title page and the abstract pages.
+# The title page has exactly the items of the CTU guideline ČVUT_MP_2023_06_V05,
+# art. 11.2 a); the abstract pages follow art. 11.2 d) and the FNSPE White Book
+# (Study Rules, art. 7(6)); where they differ, the template follows the CTU
+# guideline. When rendering the PDF, the template reports anything missing, too short or too long.
+#
+# A thesis written in English has an English title page. In a study programme
+# accredited in Czech, both the Czech and the English abstract pages are required;
+# in a programme accredited in English, only the English one (programme-lang: en,
+# CTU guideline MP V05 art. 11.2 d)).
+kdaiz:
+  type: bp                 # bp = bachelor's thesis, dp = master's thesis, vu = research project
+
+  title-cs: "Název práce v češtině"
+  title-en: "Title in English"
+  # subtitle-en: "Optional subtitle"
+  # subtitle-cs: "Případný podnázev"
+
+  # First name and surname (MP V05 art. 11.2 a)); academic titles as customary.
+  author: "First Name Last Name"
+  supervisor:
+    name: "Ing. First Name Last Name, Ph.D."
+    workplace: "KDAIZ FJFI ČVUT v Praze"
+  consultants:             # optional, any number; listed on the abstract pages, not on the title page
+    - name: "Ing. First Name Last Name, Ph.D."
+      workplace: "KDAIZ FJFI ČVUT v Praze"
+
+  # Study programme and specialization exactly as in KOS. The English names
+  # appear on the title page, the Czech ones on the Czech abstract page.
+  # If the programme has a specialization, give it in both languages (it is
+  # required on the title page, MP V05 art. 11.2 a)); if the programme has no
+  # specializations, delete the specialisation-en and specialisation-cs lines.
+  programme-en: "Nuclear Engineering"
+  specialisation-en: "Applied Physics of Ionizing Radiation"
+  programme-cs: "Jaderné inženýrství"
+  specialisation-cs: "Aplikovaná fyzika ionizujícího záření"
+  # Language in which the study programme is accredited (see KOS): cs (default)
+  # or en. With en the abstract is in English only (MP V05 art. 11.2 d)): the
+  # Czech abstract page is left out and the Czech items (title-cs, programme-cs,
+  # specialisation-cs, keywords-cs, abstract-cs) are not needed.
+  # programme-lang: en
+
+  year: 2026               # year the thesis was written (required on the title page)
+
+  # Keywords: at least 20 characters in Czech, 30 in English, at most 1000.
+  keywords-cs: [dozimetrie, ionizující záření, zeslabení svazku]
+  keywords-en: [dosimetry, ionizing radiation, beam attenuation]
+
+  # Abstract: 150 to 4000 characters in each language, no citations, figures or tables.
+  # Characters are counted with spaces; LaTeX units and formulas only approximately.
+  abstract-cs: |
+    Abstrakt v češtině je krátký textový souhrn práce: čím se práce zabývá,
+    jaké metody byly použity, jaké jsou hlavní výsledky a co z nich plyne.
+    Neobsahuje odkazy na literaturu, obrázky, tabulky ani zkratky bez vysvětlení.
+  abstract-en: |
+    The English abstract is a short summary of the thesis: its subject,
+    the methods used, the main results and what follows from them. It contains
+    no citations, figures, tables or unexplained abbreviations.
+
+  acknowledgements: |
+    I would like to thank my supervisor for valuable advice and patience.
+    This research was supported by …
+
+  # Optional but recommended statement on the use of AI tools within the thesis
+  # (which tools, for what, in which parts; CTU guideline No. 2/2024 art. 6.4).
+  # It also serves as the list of software used required by the CTU Framework
+  # Rules for the Use of AI (art. 4.1). Without it, it is presumed that you did not
+  # use AI tools (art. 6.4), so include it if you used them. The mandatory
+  # declaration is signed in KOS.
+  # ai-statement: |
+  #   I used the tool … (version …) to reword my own text in chapters 1 and 2
+  #   and to suggest the outline of chapter 3. I have checked all outputs and
+  #   I am fully responsible for the content of the thesis.
+
+  # Thesis assignment downloaded from KOS (a plain copy is enough), followed by
+  # any change forms. For a research project, its assignment (not in KOS; it is
+  # submitted to the department secretariat), or delete the line.
+  assignment:
+    - documents/assignment.pdf
+    # - documents/change-form.pdf
+  # Declaration of independent work and use of AI tools, signed in and downloaded
+  # from KOS (in English for a thesis written in English). For a research project,
+  # your own signed declaration (KOS does not generate one); the FNSPE Study Rules,
+  # art. 7(7), require it for research projects too.
+  declaration: documents/declaration.pdf
+
+  # The printed copy must match the PDF in KOS (CTU guideline MP V05 art. 5.5,
+  # 5.6 b)): print the same PDF that you upload to KOS.
+  print: false             # true = print version: two-sided, binding margin, black links
+  mathml: false            # true = more accessible formulas in the PDF (MathML), slower
+  final: false             # true = PDF for submission: any CTU guideline MP V05 issue stops the render

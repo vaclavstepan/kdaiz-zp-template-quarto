@@ -1,0 +1,15 @@
+# Seznam elektronických příloh {#sec-elektronicke-prilohy}
+
+Elektronické přílohy (data, zdrojové kódy, videa…) se vkládají do KOS
+samostatně, spolu s PDF práce. Zde je jen jejich seznam.
+
+<!-- KOS soubory po vložení přejmenuje (MP ČVUT V05 čl. 5.2): u každé přílohy
+popište obsah, podle kterého ji půjde poznat. Nejvýše 50 souborů včetně PDF
+práce, celkem nejvýše 1 GB (čl. 2.4). Přílohy se po obhajobě zveřejní spolu
+s prací (čl. 9.5); odklad zpřístupnění práce platí i pro ně (čl. 4.3). Tento
+komentář se do práce nevytiskne. -->
+
+| soubor           | popis                                        |
+|:-----------------|:---------------------------------------------|
+| `data.zip`       | naměřená data ve formátu CSV                 |
+| `skripty.zip`    | skripty pro zpracování dat a tvorbu grafů    |

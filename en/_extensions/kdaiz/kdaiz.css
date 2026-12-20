@@ -1,0 +1,6 @@
+/* KDAIZ: seznam literatury na webu – mezera mezi záznamy a předsazený řádek */
+#refs .csl-entry {
+  margin-bottom: 0.6em;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}

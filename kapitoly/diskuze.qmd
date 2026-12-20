@@ -1,0 +1,10 @@
+# Diskuze {#sec-diskuze}
+
+Inu, vyšlo nám to, ale…
+
+Odstavec v jiném jazyce, než je jazyk práce, označte atributem `lang`.
+V PDF se pak správně dělí slova a čtečky obrazovky ho přečtou ve správném jazyce:
+
+::: {lang=en}
+This paragraph is written in English and is marked as such.
+:::
