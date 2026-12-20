@@ -29,12 +29,20 @@ jobs:
           version: 1.11.9
           tinytex: true
 
+      - name: TinyTeX do PATH
+        run: |
+          # Quarto nemusí odkazy na programy TinyTeX vytvořit ve složce, kterou má PATH
+          if ! command -v tlmgr > /dev/null; then
+            bin=$(find "$HOME/.TinyTeX/bin" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            test -x "$bin/tlmgr"
+            echo "$bin" >> "$GITHUB_PATH"
+          fi
+
       - name: Balíčky TeX Live
         run: |
           tlmgr update --self
           tlmgr install biber biblatex biblatex-iso690 luavlna pdfpages siunitx mhchem \
             csquotes babel-czech babel-english hyphen-czech selnolig latex-lab tagpdf luamml
-          tlmgr path add
 
       - name: Poppler a Python pro notebooky
         run: |
