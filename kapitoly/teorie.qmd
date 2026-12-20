@@ -1,0 +1,64 @@
+# Teoretická část {#sec-teorie}
+
+Forma závěrečné práce je popsaná na
+[stránkách KDAIZ](https://kdaiz.fjfi.cvut.cz/cz/studium/jak-psat-zaverecnou-praci).
+Bakalářská práce má mít alespoň zhruba 25 stran textu, diplomová alespoň
+zhruba 45 stran, obvykle se 3–4 číslovanými kapitolami mezi úvodem a závěrem.
+Názvy kapitol v této šabloně jsou jen příklad, katedra je nepředepisuje.
+
+Teoretická část popisuje současný stav problematiky. Protože úvod má být
+krátký, přehled literatury (*state of the art*) patří sem.
+
+## Nástroje {#sec-nastroje}
+
+Práce se píše v [Quartu](https://quarto.org) [@quarto] v Markdownu.
+Hodí se editor s podporou Quarta: VS Code nebo Positron s rozšířením Quarto,
+případně RStudio. Náhled se spustí příkazem `quarto preview`, výsledné PDF
+příkazem `quarto render --to kdaiz-pdf`; vše najdete v adresáři `_output`.
+
+Citace se vkládají jako `[@klic]`, například [@satrapa_latex_2011], více zdrojů
+najednou [@chacon_pro_2014; @ijp]. Seznam literatury spravujte v Zoteru
+s doplňkem Better BibTeX [@better_bibtex] a nechte ho průběžně exportovat
+do souboru `literatura.bib` (export ve formátu Better BibLaTeX
+s volbou *Keep updated*).
+
+K sazbě a typografii lze doporučit web [Liteera](http://www.liteera.cz)
+(pro češtinu), pro práce v angličtině pak Butterick's Practical
+Typography [@butterick_matthew_buttericks_nodate]. Jazyková pravidla pro
+češtinu shrnuje Internetová jazyková příručka [@ijp]. Nezlomitelné mezery
+za jednopísmennými předložkami a spojkami doplní při překladu do PDF
+balíček `luavlna` sám.
+
+O distribuované správě verzí v systému `git` se více dozvíte v knize Scotta Chacona
+a Bena Strauba [@chacon_pro_2014].
+
+Nástroje umělé inteligence (UI) smíte používat v rámci Rámcových pravidel
+používání UI na ČVUT a v míře, kterou určí vedoucí práce (MP ČVUT V05 čl. 5.12).
+Každou část práce, kterou nástroj UI vygeneroval (text, obrázek, kód), označte
+přímo na místě, například poznámkou v popisku obrázku „Vygenerováno nástrojem …
+(verze …, datum …)“ (čl. 5.11). Pokud nástroj jen upravil či přeformuloval váš
+text nebo navrhl jeho osnovu, uveďte, který nástroj a k čemu jste použili;
+Rámcová pravidla (čl. 4.1) to požadují v seznamu použitého softwaru, v této
+šabloně k tomu slouží prohlášení o využití UI (`ai-statement` v `prace.yml`).
+Použití UI jen ke kontrole gramatiky podle Rámcových pravidel (čl. 4.1) uvádět
+nemusíte, ani v práci, ani v prohlášení v KOS. Při každém jiném použití UI,
+i jen k přeformulování textu, zvolte v prohlášení v KOS, že jste nástroje UI
+použili (MP ČVUT V05 čl. 5.11 a příloha 4).
+
+### Příprava obrázků {#sec-obrazky}
+
+Pro zpracování obrázků a ilustrací se mohou hodit tyto volně dostupné nástroje:
+
+Vektorové ilustrace
+:   [Inkscape](https://inkscape.org/cs/)
+
+Bitmapové obrázky
+:   [GIMP](https://gimp.org/)
+
+Diagramy a schémata
+:   [yEd](https://www.yworks.com/products/yed), případně diagramy
+    [Mermaid](https://quarto.org/docs/authoring/diagrams.html) přímo v Quartu
+
+Grafy z dat
+:   Python (matplotlib) nebo R; kód může být přímo v dokumentu
+    a graf se pak vygeneruje při překladu.

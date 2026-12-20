@@ -1,0 +1,15 @@
+# List of Electronic Attachments {#sec-electronic-attachments}
+
+Electronic attachments (data, source code, videos…) are uploaded to KOS
+separately, together with the PDF of the thesis. List them here.
+
+<!-- KOS renames the files after upload (CTU guideline MP V05 art. 5.2): describe
+the content of each attachment so that it can be identified. At most 50 files
+including the thesis PDF, 1 GB in total (art. 2.4). Attachments are published
+together with the thesis after the defence (art. 9.5); a deferral of publication
+applies to them too (art. 4.3). This comment is not printed. -->
+
+| file             | description                                  |
+|:-----------------|:---------------------------------------------|
+| `data.zip`       | measured data in CSV format                  |
+| `scripts.zip`    | scripts for data processing and plotting     |

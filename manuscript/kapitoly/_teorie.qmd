@@ -1,0 +1,10 @@
+# Teoretická část {#sec-teorie}
+
+Forma závěrečné práce je popsaná na
+[stránkách KDAIZ](https://kdaiz.fjfi.cvut.cz/cz/studium/jak-psat-zaverecnou-praci).
+Bakalářská práce má mít alespoň zhruba 25 stran textu, diplomová alespoň
+zhruba 45 stran, obvykle se 3–4 číslovanými kapitolami mezi úvodem a závěrem.
+
+Citace se vkládají jako `[@klic]`, například [@quarto], více zdrojů najednou
+[@chacon_pro_2014; @ijp]. Seznam literatury spravujte v Zoteru s doplňkem
+Better BibTeX [@better_bibtex].

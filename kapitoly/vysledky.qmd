@@ -1,0 +1,10 @@
+# Výsledky {#sec-vysledky}
+
+Tady jsou výsledky a jejich popis. Metody a přístroje použité k jejich získání
+jsou popsány dříve, v kapitole [-@sec-metody] (zápis `[-@sec-metody]` vysází jen
+číslo kapitoly). Prostor na diskuzi výsledků (proč to vyšlo nebo nevyšlo,
+jak to zapadá do kontextu a co by bylo příště třeba udělat lépe a jinak) bude
+v další kapitole, viz @sec-diskuze.
+
+Při psaní čísel s jednotkami a desetinnou čárkou se řiďte jazykovými
+pravidly [@ijp].

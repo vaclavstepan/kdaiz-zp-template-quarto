@@ -1,0 +1,23 @@
+$-- Česká strana s bibliografickými údaji a abstraktem (Zásady studia FJFI v Bílé knize, čl. 7 odst. 6;
+$-- pracoviště vedoucího a konzultantů je doplněk šablony)
+\thispagestyle{empty}
+\begingroup\selectlanguage{czech}
+\begin{kdaizbib}{Studijní program:}
+\item[Název práce:] \textbf{$kdaiz.title-cs$}$if(kdaiz.subtitle-cs)$\newline $kdaiz.subtitle-cs$$endif$
+\item[Autor:] $kdaiz.author$
+$if(kdaiz.programme-cs)$
+\item[Studijní program:] $kdaiz.programme-cs$
+$endif$
+$if(kdaiz.specialisation-cs)$
+\item[Specializace:] $kdaiz.specialisation-cs$
+$endif$
+\item[Druh práce:] $if(kdaiz-type-dp)$Diplomová práce$elseif(kdaiz-type-vu)$Výzkumný úkol$else$Bakalářská práce$endif$
+\item[Vedoucí práce:] $kdaiz.supervisor.name$$if(kdaiz.supervisor.workplace)$, $kdaiz.supervisor.workplace$$endif$
+$for(kdaiz.consultants)$
+\item[Konzultant:] $it.name$$if(it.workplace)$, $it.workplace$$endif$
+$endfor$
+\item[Klíčová slova:] $for(kdaiz.keywords-cs)$$it$$sep$, $endfor$
+\item[Abstrakt:] $kdaiz.abstract-cs$
+\end{kdaizbib}
+\par\endgroup
+\kdaizclear

@@ -1,0 +1,21 @@
+# Výstupy Quarta
+/_output/
+/.quarto/
+*_files/
+/site_libs/
+*-luamml-mathml.html
+# Pomocné soubory LaTeXu
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+
+**/*.quarto_ipynb
+__pycache__/

@@ -1,0 +1,22 @@
+$-- English page with bibliographic data and abstract
+\thispagestyle{empty}
+\begingroup\selectlanguage{english}
+\begin{kdaizbib}{Study programme:}
+\item[Title:] \textbf{$kdaiz.title-en$}$if(kdaiz.subtitle-en)$\newline $kdaiz.subtitle-en$$endif$
+\item[Author:] $kdaiz.author$
+$if(kdaiz.programme-en)$
+\item[Study programme:] $kdaiz.programme-en$
+$endif$
+$if(kdaiz.specialisation-en)$
+\item[Specialization:] $kdaiz.specialisation-en$
+$endif$
+\item[Type of thesis:] $if(kdaiz-type-dp)$Master's thesis$elseif(kdaiz-type-vu)$Research project$else$Bachelor's thesis$endif$
+\item[Supervisor:] $kdaiz.supervisor.name$
+$for(kdaiz.consultants)$
+\item[Consultant:] $it.name$
+$endfor$
+\item[Keywords:] $for(kdaiz.keywords-en)$$it$$sep$, $endfor$
+\item[Abstract:] $kdaiz.abstract-en$
+\end{kdaizbib}
+\par\endgroup
+\kdaizclear

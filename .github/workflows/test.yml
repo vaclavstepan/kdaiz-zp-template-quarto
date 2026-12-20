@@ -1,0 +1,54 @@
+# Vyrenderuje všechny varianty šablony a zkontroluje výsledná PDF (tests/run_tests.py).
+name: Testy šablony
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kontrola synchronizace rozšíření v en/ a manuscript/
+        run: |
+          # porovná i nové soubory, které ještě nejsou v gitu
+          for dir in en manuscript; do
+            diff -r _extensions/kdaiz "$dir/_extensions/kdaiz"
+          done
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        env:
+          # instalace TinyTeX se ptá GitHub API; bez tokenu ji limit odmítne (403)
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          version: 1.11.9
+          tinytex: true
+
+      - name: TinyTeX do PATH
+        run: |
+          # Quarto nemusí odkazy na programy TinyTeX vytvořit ve složce, kterou má PATH
+          if ! command -v tlmgr > /dev/null; then
+            bin=$(find "$HOME/.TinyTeX/bin" -mindepth 1 -maxdepth 1 -type d | head -n 1)
+            test -x "$bin/tlmgr"
+            echo "$bin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Balíčky TeX Live
+        run: |
+          tlmgr update --self
+          tlmgr install biber biblatex biblatex-iso690 luavlna pdfpages translations siunitx mhchem \
+            csquotes babel-czech babel-english hyphen-czech selnolig latex-lab tagpdf luamml
+
+      - name: Poppler a Python pro notebooky
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python3 -m pip install jupyter numpy matplotlib pikepdf
+
+      - name: Testy
+        run: python3 tests/run_tests.py

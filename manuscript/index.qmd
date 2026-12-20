@@ -1,0 +1,23 @@
+---
+# Název a autor pro web; v PDF a Wordu se použijí údaje z prace.yml.
+title: "Název práce v češtině"
+author: "Jméno Příjmení"
+---
+
+<!-- Údaje o práci jsou v prace.yml. Tento soubor jen skládá kapitoly dohromady.
+     Kapitoly mají jména začínající podtržítkem (kapitoly/_uvod.qmd), aby je Quarto
+     nepřekládalo samostatně. -->
+
+{{< include kapitoly/_uvod.qmd >}}
+
+{{< include kapitoly/_teorie.qmd >}}
+
+{{< include kapitoly/_metody.qmd >}}
+
+{{< include kapitoly/_vysledky.qmd >}}
+
+{{< include kapitoly/_zaver.qmd >}}
+
+{{< include kapitoly/_literatura.qmd >}}
+
+{{< include kapitoly/_prilohy.qmd >}}

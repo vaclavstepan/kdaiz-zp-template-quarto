@@ -1,0 +1,12 @@
+# Úvod {.unnumbered #sec-uvod}
+
+Úvod poskytuje základní informace o obsahu práce: vymezení tématu a důvod
+jeho výběru, cíl nebo cíle práce, stručný nástin postupu a předpoklady
+či omezení práce. Podle doporučení KDAIZ zabere zpravidla jednu stranu
+a nedělí se na podkapitoly.
+
+Tato varianta šablony je *rukopis* (Quarto manuscript): práce je jeden
+dokument a výpočty jsou v samostatných noteboocích v adresáři `notebooks/`.
+Grafy z notebooků se do textu vkládají příkazem `embed`, takže
+výsledky v práci vždy odpovídají kódu. Web s prací pak nabízí i náhledy
+notebooků a ke stažení PDF a Word.

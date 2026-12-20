@@ -1,0 +1,9 @@
+# Not copied by `quarto use template vaclavstepan/kdaiz-zp-template-quarto/en`
+_output/
+_manuscript/
+# Dot files are not copied by default; .gitignore is useful for students,
+# the other dot files and directories are excluded explicitly.
+!.*
+.git/
+.quarto/
+.quartoignore

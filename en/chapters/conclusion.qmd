@@ -1,0 +1,14 @@
+# Conclusion {#sec-conclusion}
+
+A casual reader will probably not have time to read the whole thesis, so
+summarize here what was achieved and how it meets the aims of the thesis.
+References back to the text are fine, but this is a short part.
+
+In the conclusion you should evaluate your work as its author. It should contain:
+
+- a summary of the results,
+- your own contribution to the field (what is original in the thesis),
+- whether the aims were met and how the results can be used,
+- possible continuation of the work.
+
+According to the KDAIZ recommendations, the conclusion usually takes 1–2 pages.

@@ -1,0 +1,14 @@
+# Co se nekopíruje při `quarto use template vaclavstepan/kdaiz-zp-template-quarto`
+# (README.md, LICENSE a _extensions Quarto vynechá samo; rozšíření nainstaluje zvlášť).
+en/
+manuscript/
+tools/
+tests/
+_output/
+# Tečkové soubory se jinak nekopírují; .gitignore se studentům hodí,
+# ostatní tečkové soubory a adresáře vynecháme výslovně.
+!.*
+.git/
+.github/
+.quarto/
+.quartoignore

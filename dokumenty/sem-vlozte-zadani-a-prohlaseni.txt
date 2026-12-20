@@ -1,0 +1,17 @@
+Do tohoto adresáře uložte dokumenty stažené z KOS:
+
+  zadani.pdf              zadání práce (stačí prostá kopie)
+  zmenovy-formular.pdf    případný změnový formulář (odkomentujte ho v prace.yml)
+  prohlaseni.pdf          prohlášení o samostatném zpracování a použití nástrojů UI
+
+Dokud tu soubory nejsou, šablona místo nich vloží zástupné stránky a při překladu
+do PDF na to upozorní.
+
+Vkládejte PDF tak, jak je KOS vygeneroval (textová PDF), ne skeny vytištěných
+listů. U práce psané anglicky stáhněte anglickou verzi prohlášení. Názvy souborů
+nesmí obsahovat znaky # % { } \.
+
+U výzkumného úkolu sem patří jeho zadání (není v KOS, odevzdává se na sekretariátu
+katedry) a podepsané prohlášení o samostatném zpracování (KOS ho negeneruje;
+Zásady studia FJFI čl. 7 odst. 7 ho vyžadují i u výzkumného úkolu).
+Nepoužité údaje assignment a declaration v prace.yml smažte.

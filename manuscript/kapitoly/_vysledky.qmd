@@ -1,0 +1,6 @@
+# Výsledky {#sec-vysledky}
+
+Tady jsou výsledky a jejich popis. Metody jsou popsány v kapitole
+[-@sec-metody]. Tabulku hodnot spočtených v notebooku najdete v jeho
+náhledu na webu práce. Do textu práce vkládejte z notebooků grafy;
+tabulky, které notebook vypisuje jako Markdown, příkaz `embed` nepřenese.

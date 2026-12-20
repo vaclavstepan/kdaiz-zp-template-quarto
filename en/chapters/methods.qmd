@@ -1,0 +1,36 @@
+# Materials and Methods {#sec-methods}
+
+A description of the methods and instruments used, with an example table
+(@tbl-animals) and figure (@fig-attenuation). Cross-references are written as
+`@tbl-animals`, `@fig-attenuation` or `@eq-attenuation` and render as
+"Table 2.1", "Fig. 2.1" and "Eq. 2.1".
+
+| animal  | count |
+|:--------|------:|
+| bears   |     8 |
+| penguins|    17 |
+
+: Number of animals of each species per 1\ m². Table captions go above the table. {#tbl-animals}
+
+The attenuation of a narrow beam in a shield is described by
+
+$$
+I(x) = I_0 \, \mathrm{e}^{-\mu x} ,
+$$ {#eq-attenuation}
+
+where $\mu$ is the linear attenuation coefficient and $x$ the shield
+thickness. @fig-attenuation shows the curve for several values of $\mu$.
+
+![Relative beam intensity as a function of shield thickness.
+Figure captions go below the figure.](../figures/attenuation.png){#fig-attenuation width=80%
+fig-alt="Three decreasing exponential curves of relative intensity falling from 1 towards zero for attenuation coefficients of 0.2, 0.5 and 1.0 per centimetre; the larger the coefficient, the faster the decrease."}
+
+Every figure needs alternative text (`fig-alt`) that describes it for readers
+using a screen reader. Without it, the template warns when rendering the PDF.
+
+Separate a number from its unit with a non-breaking space, written in
+Markdown as a backslash and a space: `1.5\ Gy` gives 1.5\ Gy. In the PDF you
+can also use the `siunitx` package, e.g. `\qty{1.5}{\milli\gray}` gives
+\qty{1.5}{\milli\gray}; for HTML and Word the template converts these commands
+to plain text. Chemical formulas and nuclides use `mhchem`: `\ce{^{137}Cs}`
+gives \ce{^{137}Cs}.

@@ -1,0 +1,11 @@
+# Doplňková data {#sec-priloha-a}
+
+Přílohy se číslují písmeny (příloha A, B, …). Na přílohu se odkazuje stejně
+jako na kapitolu: @sec-priloha-a.
+
+| veličina              | hodnota      |
+|:----------------------|-------------:|
+| tloušťka stínění      | 5\ cm        |
+| součinitel zeslabení  | 0,5\ cm^−1^  |
+
+: Ukázková tabulka v příloze. {#tbl-priloha}

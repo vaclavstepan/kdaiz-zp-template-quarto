@@ -1,0 +1,29 @@
+# Závěrečná práce KDAIZ FJFI ČVUT v Praze jako rukopis (Quarto manuscript):
+# jeden článek (index.qmd) složený z kapitol a k němu výpočetní notebooky,
+# jejichž grafy se do práce vkládají přes {{< embed >}}.
+# Údaje o práci (název, autor, vedoucí, abstrakty…) vyplňte v souboru prace.yml.
+project:
+  type: manuscript
+  output-dir: _manuscript
+
+manuscript:
+  article: index.qmd
+  notebooks:
+    - notebook: notebooks/zeslabeni.qmd
+      title: "Výpočet zeslabení svazku"
+
+metadata-files:
+  - prace.yml
+
+lang: cs
+bibliography: literatura.bib   # export ze Zotera (Better BibTeX, „Keep updated“)
+# lof: true                # seznam obrázků za obsahem (PDF a Word)
+# lot: true                # seznam tabulek za obsahem (PDF a Word)
+
+execute:
+  freeze: auto             # notebooky se přepočítají jen po změně
+
+format:
+  kdaiz-html: default      # web s náhledy notebooků a odkazy na ostatní formáty
+  kdaiz-pdf: default       # hlavní výstup: PDF k odevzdání do KOS
+  kdaiz-docx: default      # Word (např. pro připomínky vedoucího)

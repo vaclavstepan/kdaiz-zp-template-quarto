@@ -1,0 +1,145 @@
+title: KDAIZ – závěrečná práce / thesis
+author: Václav Štěpán
+version: 0.1.0
+quarto-required: ">=1.11.0"
+contributes:
+  formats:
+    common:
+      lang: cs
+      filters:
+        - filters/kdaiz.lua
+      number-sections: true
+      link-citations: true
+      fig-cap-location: bottom
+      tbl-cap-location: top
+      crossref:
+        appendix-title: "Příloha"   # web, EPUB a Word: „Příloha A — …“; anglická práce: "Appendix"
+        chapters: true              # obr. 2.1 i na webu a ve Wordu, jako v PDF
+      language:
+        cs:
+          kdaiz-university: "České vysoké učení technické v Praze"
+          kdaiz-faculty: "Fakulta jaderná a fyzikálně inženýrská"
+          kdaiz-department: "Katedra dozimetrie a aplikace ionizujícího záření"
+          kdaiz-type-bp: "Bakalářská práce"
+          kdaiz-type-dp: "Diplomová práce"
+          kdaiz-type-vu: "Výzkumný úkol"
+          kdaiz-author: "Autor"
+          kdaiz-supervisor: "Vedoucí práce"
+          kdaiz-programme: "Studijní program"
+          kdaiz-specialisation: "Specializace"
+          kdaiz-year: "Rok"
+          kdaiz-acknowledgements: "Poděkování"
+          kdaiz-ai-statement: "Prohlášení o využití nástrojů umělé inteligence"
+          kdaiz-logo-alt: "Logo ČVUT – symbol lva"
+          kdaiz-assignment-alt: "Zadání práce"
+          kdaiz-declaration-alt: "Prohlášení o samostatném zpracování a použití nástrojů umělé inteligence"
+          kdaiz-placeholder-assignment: "Zde bude zadání práce stažené z KOS (prostá kopie), případně i změnový formulář."
+          kdaiz-placeholder-declaration: "Zde bude prohlášení o samostatném zpracování a použití nástrojů umělé inteligence, podepsané a stažené z KOS."
+          kdaiz-placeholder-assignment-vu: "Zde bude zadání výzkumného úkolu."
+          kdaiz-placeholder-declaration-vu: "Zde bude prohlášení o samostatném zpracování výzkumného úkolu a dodržení etických principů (Zásady studia FJFI čl. 7 odst. 7)."
+          kdaiz-placeholder-missing: "Soubor nebyl nalezen"
+          toc-title-document: "Obsah"
+          section-title-references: "Literatura"
+          section-title-appendices: "Přílohy"
+          crossref-fig-title: "Obr."
+          crossref-tbl-title: "Tab."
+          crossref-lst-title: "Výpis"
+          crossref-fig-prefix: "obr."
+          crossref-tbl-prefix: "tab."
+          crossref-lst-prefix: "výpis"
+          crossref-eq-prefix: "rov."
+          crossref-ch-prefix: "kap."
+          crossref-sec-prefix: "kap."
+          crossref-apx-prefix: "příl."
+          crossref-lof-title: "Seznam obrázků"
+          crossref-lot-title: "Seznam tabulek"
+          crossref-lol-title: "Seznam výpisů"
+        en:
+          kdaiz-university: "Czech Technical University in Prague"
+          kdaiz-faculty: "Faculty of Nuclear Sciences and Physical Engineering"
+          kdaiz-department: "Department of Dosimetry and Application of Ionizing Radiation"
+          kdaiz-type-bp: "Bachelor's thesis"
+          kdaiz-type-dp: "Master's thesis"
+          kdaiz-type-vu: "Research project"
+          kdaiz-author: "Author"
+          kdaiz-supervisor: "Supervisor"
+          kdaiz-programme: "Study programme"
+          kdaiz-specialisation: "Specialization"
+          kdaiz-year: "Year"
+          kdaiz-acknowledgements: "Acknowledgements"
+          kdaiz-ai-statement: "Statement on the use of artificial intelligence tools"
+          kdaiz-logo-alt: "CTU logo – the lion symbol"
+          kdaiz-assignment-alt: "Thesis assignment"
+          kdaiz-declaration-alt: "Declaration of independent work and use of artificial intelligence tools"
+          kdaiz-placeholder-assignment: "The thesis assignment downloaded from KOS (plain copy) goes here, followed by any change form."
+          kdaiz-placeholder-declaration: "The declaration of independent work and use of AI tools, signed in and downloaded from KOS, goes here."
+          kdaiz-placeholder-assignment-vu: "The research project assignment goes here."
+          kdaiz-placeholder-declaration-vu: "The declaration of independent work on the research project and adherence to ethical principles goes here (FNSPE Study Rules, art. 7(7))."
+          kdaiz-placeholder-missing: "File not found"
+          toc-title-document: "Contents"
+          section-title-references: "References"
+          section-title-appendices: "Appendices"
+          crossref-fig-title: "Figure"
+          crossref-tbl-title: "Table"
+          crossref-fig-prefix: "Fig."
+          crossref-tbl-prefix: "Table"
+          crossref-eq-prefix: "Eq."
+          crossref-ch-prefix: "Chapter"
+          crossref-sec-prefix: "Section"
+          crossref-apx-prefix: "Appendix"
+    pdf:
+      documentclass: report
+      papersize: a4
+      fontsize: 11pt
+      geometry:
+        - a4paper
+      indent: true
+      pdf-engine: lualatex
+      top-level-division: chapter
+      toc: true
+      toc-depth: 2
+      csquotes: true
+      colorlinks: true
+      linkcolor: kdaizlink
+      citecolor: kdaizlink
+      urlcolor: kdaizlink
+      filecolor: kdaizlink
+      toccolor: black
+      babeloptions: babel-metadata=tagging
+      fig-pos: htbp
+      kdaiz-logo: assets/cvut-symbol.pdf
+      kdaiz-logo-print: assets/cvut-symbol-cb.pdf
+      template-partials:
+        - partials/before-body.tex
+        - partials/before-title.tex
+        - partials/kdaiz-abstract-cs.tex
+        - partials/kdaiz-abstract-en.tex
+        - partials/document-metadata.latex
+      include-in-header:
+        - partials/kdaiz-preamble.tex
+      cite-method: biblatex
+      # jen pro cite-method: citeproc (ISO 690 číselně jako v EPUB a Wordu)
+      csl: csl/iso690-numeric-brackets-cs.csl
+      biblio-style: iso-numeric   # citace [1]: filtr přidá autocite=plain (iso-numeric jinak tiskne (1))
+      biblatexoptions:
+        - sortlocale=auto
+        - autolang=other
+        - backref=true
+        - sortcites=true      # [1, 2, 3] bez ohledu na pořadí klíčů, jako na webu a ve Wordu
+        - shortnumeration
+    html:
+      toc: true
+      css: kdaiz.css
+      # Web knihy zpracovává citace po stránkách, číselné odkazy by mezi stránkami
+      # nesouhlasily; proto ISO 690 autor–rok. Práce s lang: en dostane automaticky
+      # anglickou variantu stylu (…-en.csl); stránku s literaturou ve webové knize
+      # ale Quarto skládá zvlášť, tam je třeba csl nastavit (viz en/_quarto.yml).
+      csl: csl/iso690-author-date-cs.csl
+    epub:
+      toc: true
+      # ISO 690 číselně jako v PDF (lang: en → automaticky …-en.csl)
+      csl: csl/iso690-numeric-brackets-cs.csl
+    docx:
+      toc: true
+      # ISO 690 číselně jako v PDF (lang: en → automaticky …-en.csl)
+      csl: csl/iso690-numeric-brackets-cs.csl

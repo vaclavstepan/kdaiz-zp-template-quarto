@@ -1,0 +1,21 @@
+# Quarto output
+/_output/
+/.quarto/
+*_files/
+/site_libs/
+*-luamml-mathml.html
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+
+**/*.quarto_ipynb
+__pycache__/

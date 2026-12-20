@@ -1,0 +1,23 @@
+# Materiály a metody {#sec-metody}
+
+Zeslabení úzkého svazku záření ve stínění popisuje vztah
+
+$$
+I(x) = I_0 \, \mathrm{e}^{-\mu x} ,
+$$ {#eq-zeslabeni}
+
+kde $\mu$ je lineární součinitel zeslabení a $x$ tloušťka stínění.
+Výpočet je v notebooku `notebooks/zeslabeni.qmd`; graf z něj se vloží
+příkazem `{{{< embed notebooks/zeslabeni.qmd#fig-zeslabeni >}}}`
+a odkazuje se na něj jako na jiné obrázky, viz @fig-zeslabeni.
+
+{{< embed notebooks/zeslabeni.qmd#fig-zeslabeni >}}
+
+Notebook potřebuje Python s balíčky `numpy` a `matplotlib` a Jupyter.
+Díky volbě `freeze: auto` se přepočítá jen tehdy, když se změní.
+
+Obrázky ze souboru (schémata, fotografie) se vkládají stejně jako v knize,
+viz @fig-schema.
+
+![Schéma uspořádání měření.](obrazky/schema.png){#fig-schema width=80%
+fig-alt="Schéma: zářič vlevo vysílá svazek o intenzitě I0 do stínění tloušťky x; za stíněním dopadá zeslabený svazek o intenzitě I(x) na detektor vpravo."}

@@ -1,0 +1,17 @@
+Save the documents downloaded from KOS in this folder:
+
+  assignment.pdf     the thesis assignment (a plain copy is enough)
+  change-form.pdf    any approved change form (uncomment it in prace.yml)
+  declaration.pdf    the declaration of independent work and use of AI tools
+
+Until the files are here, the template inserts placeholder pages instead
+and warns about it when rendering the PDF.
+
+Insert the PDFs exactly as KOS generates them (text PDFs), not scans of printed
+pages. For a thesis written in English, download the English version of the
+declaration. File names must not contain the characters # % { } \.
+
+For a research project, put its assignment here (it is not in KOS; it is
+submitted to the department secretariat) and the signed declaration of
+independent work (KOS does not generate it; the FNSPE Study Rules, art. 7(7),
+require it for research projects too). Delete unused assignment and declaration items in prace.yml.

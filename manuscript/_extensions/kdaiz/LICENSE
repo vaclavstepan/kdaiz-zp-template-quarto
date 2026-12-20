@@ -1,0 +1,39 @@
+Rozšíření kdaiz – šablona závěrečné práce KDAIZ FJFI ČVUT v Praze pro Quarto
+kdaiz extension – KDAIZ FJFI CTU in Prague thesis template for Quarto
+https://github.com/vaclavstepan/kdaiz-zp-template-quarto
+
+Soubory tohoto rozšíření kromě adresářů assets/ a csl/ jsou pod licencí MIT:
+The files of this extension except the assets/ and csl/ directories are
+licensed under the MIT License:
+
+Copyright (c) 2026 Václav Štěpán
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+csl/*.csl: citační styly z repozitáře Citation Style Language pod licencí
+CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/); upravené styly
+popisují úpravu v elementu <summary>.
+Citation styles from the Citation Style Language repository, CC BY-SA 3.0;
+modified styles describe the change in their <summary> element.
+
+assets/cvut-symbol*: symbol ČVUT v Praze, chráněná značka ČVUT; uvedené
+licence se na něj nevztahují. Smí se používat jen podle pravidel vizuální
+identity ČVUT, např. na titulním listu závěrečné práce.
+The CTU symbol is a protected mark of the Czech Technical University in Prague
+and is not covered by the licences above.

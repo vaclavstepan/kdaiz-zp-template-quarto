@@ -1,0 +1,9 @@
+# Co se nekopíruje při `quarto use template vaclavstepan/kdaiz-zp-template-quarto/manuscript`
+_output/
+_manuscript/
+# Tečkové soubory se jinak nekopírují; .gitignore se studentům hodí,
+# ostatní tečkové soubory a adresáře vynecháme výslovně.
+!.*
+.git/
+.quarto/
+.quartoignore

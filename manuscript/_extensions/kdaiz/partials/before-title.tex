@@ -1,0 +1,59 @@
+$-- KDAIZ: nastavení preambule závislá na metadatech (zpracovává se jako šablona)
+$-- siunitx nemá český ani slovenský překlad rozsahů a výčtů („1 to (numerical range) 2“);
+$-- překlad platí v každém českém (slovenském) odstavci, i v anglické práci;
+$-- jazyky bez překladu dostanou slova jazyka práce
+\DeclareTranslation{Czech}{to (numerical range)}{až}
+\DeclareTranslation{Czech}{and}{a}
+\DeclareTranslation{Slovak}{to (numerical range)}{až}
+\DeclareTranslation{Slovak}{and}{a}
+$-- (translations načítá pro španělštinu katalánský slovník: „1, 2 i 3“)
+\DeclareTranslation{Spanish}{and}{y}
+$if(kdaiz-lang-en)$
+\DeclareTranslationFallback{to (numerical range)}{to}
+\DeclareTranslationFallback{and}{and}
+$else$
+\DeclareTranslationFallback{to (numerical range)}{až}
+\DeclareTranslationFallback{and}{a}
+$endif$
+$if(kdaiz-lang-en)$
+\sisetup{output-decimal-marker={.}}
+$else$
+\sisetup{output-decimal-marker={,}}
+$endif$
+$-- jazyky úseků kromě češtiny a angličtiny: z babelových souborů .ini (viz filtr)
+$for(kdaiz-babel-provide)$
+\babelprovide[import]{$it$}
+$endfor$
+$-- babel při každém přepnutí jazyka znovu nastaví \figurename apod.; proto popisky
+$-- „Obr.“, „Tab.“ a označení „Kapitola“, „Příloha“ registrujeme v babelu pro všechny
+$-- načtené jazyky (i obrázek nebo příloha v odstavci ::: {lang=en} mají označení
+$-- v jazyce práce, jako odkazy na ně)
+$-- (crossref: fig-title / tbl-title v _quarto.yml má přednost)
+$for(kdaiz-babel-langs)$
+\setlocalecaption{$it$}{figure}{$if(crossref.fig-title)$$crossref.fig-title$$else$$quarto.language.crossref-fig-title$$endif$}
+\setlocalecaption{$it$}{table}{$if(crossref.tbl-title)$$crossref.tbl-title$$else$$quarto.language.crossref-tbl-title$$endif$}
+$if(kdaiz-lang-en)$
+\setlocalecaption{$it$}{chapter}{Chapter}
+\setlocalecaption{$it$}{appendix}{Appendix}
+$else$
+\setlocalecaption{$it$}{chapter}{Kapitola}
+\setlocalecaption{$it$}{appendix}{Příloha}
+$endif$
+$endfor$
+$if(kdaiz-numeric)$
+$-- číselné citace: více citací s upřesněním [viz 1, s. 3; 2, s. 7]
+\DeclareMultiCiteCommand{\cites}[\mkbibbrackets]{\cite}{\addsemicolon\space}
+$endif$
+\hypersetup{pdfdisplaydoctitle=true}
+$-- Tisková verze: oboustranně, kapitoly na liché straně, odkazy černé,
+$-- vložené prázdné stránky bez čísla
+$if(kdaiz-print)$
+\hypersetup{hidelinks}
+\newcommand{\kdaizclear}{\clearpage\ifodd\value{page}\else\hbox{}\thispagestyle{empty}\clearpage\fi}
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+  \hbox{}\thispagestyle{empty}\newpage\if@twocolumn\hbox{}\newpage\fi\fi\fi}
+\makeatother
+$else$
+\newcommand{\kdaizclear}{\clearpage}
+$endif$

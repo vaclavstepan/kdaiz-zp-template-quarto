@@ -1,0 +1,86 @@
+% KDAIZ preambule (vkládá se přes include-in-header)
+\usepackage{iftex}
+\ifLuaTeX\else
+  \PackageError{kdaiz}{Sablonu KDAIZ je nutne prekladat LuaLaTeXem
+    (pdf-engine: lualatex)}{Balicek luavlna a tagovani PDF/UA funguji jen v LuaLaTeXu.}
+\fi
+\usepackage{luavlna}            % nezlomitelné mezery za jednopísmennými předložkami
+\usepackage{pdfpages}           % vkládání zadání a prohlášení z KOS
+% translations výslovně: siunitx ho načte jen, je-li nainstalovaný, a české překlady rozsahů
+% (\DeclareTranslation v before-title.tex) ho potřebují; chybí-li, Quarto ho tak doinstaluje
+\usepackage{translations}
+\usepackage{siunitx}            % \qty{1,5}{\gray}, \num{12345}
+\usepackage[version=4]{mhchem}  % \ce{^{137}Cs}
+% řecká písmena v \ce (β⁻, α, γ, hν) vzpřímeně z matematického písma: výchozí
+% písmo textu (Latin Modern) řecké znaky nemá, bez tohoto by v PDF chyběla
+\newchemgreekmapping{kdaiz}{%
+  \ensuremath{\symup{\alpha}}/\ensuremath{\mathrm{A}},
+  \ensuremath{\symup{\beta}}/\ensuremath{\mathrm{B}},
+  \ensuremath{\symup{\gamma}}/\ensuremath{\symup{\Gamma}},
+  \ensuremath{\symup{\delta}}/\ensuremath{\symup{\Delta}},
+  \ensuremath{\symup{\epsilon}}/\ensuremath{\mathrm{E}},
+  \ensuremath{\symup{\zeta}}/\ensuremath{\mathrm{Z}},
+  \ensuremath{\symup{\eta}}/\ensuremath{\mathrm{H}},
+  \ensuremath{\symup{\theta}}/\ensuremath{\symup{\Theta}},
+  \ensuremath{\symup{\iota}}/\ensuremath{\mathrm{I}},
+  \ensuremath{\symup{\kappa}}/\ensuremath{\mathrm{K}},
+  \ensuremath{\symup{\lambda}}/\ensuremath{\symup{\Lambda}},
+  \ensuremath{\symup{\mu}}/\ensuremath{\mathrm{M}},
+  \ensuremath{\symup{\nu}}/\ensuremath{\mathrm{N}},
+  \ensuremath{\symup{\xi}}/\ensuremath{\symup{\Xi}},
+  \ensuremath{\mathrm{o}}/\ensuremath{\mathrm{O}},
+  \ensuremath{\symup{\pi}}/\ensuremath{\symup{\Pi}},
+  \ensuremath{\symup{\rho}}/\ensuremath{\mathrm{P}},
+  \ensuremath{\symup{\sigma}}/\ensuremath{\symup{\Sigma}},
+  \ensuremath{\symup{\tau}}/\ensuremath{\mathrm{T}},
+  \ensuremath{\symup{\upsilon}}/\ensuremath{\symup{\Upsilon}},
+  \ensuremath{\symup{\phi}}/\ensuremath{\symup{\Phi}},
+  \ensuremath{\symup{\chi}}/\ensuremath{\mathrm{X}},
+  \ensuremath{\symup{\psi}}/\ensuremath{\symup{\Psi}},
+  \ensuremath{\symup{\omega}}/\ensuremath{\symup{\Omega}}}
+\selectchemgreekmapping{kdaiz}
+\usepackage{array}
+% kód (`…`, výpisy) bez úprav luavlna: zalomí-li se kód za spojovníkem (třeba
+% v úzkém sloupci tabulky), spojovník se na dalším řádku neopakuje („kdaiz-“ / „pdf“)
+\AddToHook{ttfamily}{\preventsingleoff}
+\makeatletter
+\@ifpackageloaded{biblatex}{%
+  % citace v textu (@klic říká): „Chacon a Straub [1]“ místo „Chacon; Straub [1]“
+  \DeclareDelimFormat[textcite]{multinamedelim}{\addcomma\space}%
+  \DeclareDelimFormat[textcite]{finalnamedelim}{\addspace\bibstring{and}\space}%
+  % zpětné odkazy jednotně „cit. na s. 10“ (biblatex jinak u jedné strany „str.“)
+  \DefineBibliographyStrings{czech}{backrefpage={cit\adddotspace na s\adddot}}%
+  % nadpis „Literatura“ / „References“ (ne „Bibliografie“) a položka v obsahu i tam,
+  % kde se seznam tiskne sám na konci dokumentu (dokument bez ::: {#refs})
+  \DefineBibliographyStrings{czech}{bibliography={Literatura},references={Literatura}}%
+  \DefineBibliographyStrings{english}{bibliography={References},references={References}}%
+  \csletcs{blx@head@bibliography}{blx@head@bibintoc}%
+}{}
+\makeatother
+\definecolor{kdaizlink}{HTML}{0065BD}   % modrá ČVUT (Pantone 300)
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{4pt plus 1pt}
+\clubpenalty=9996
+\widowpenalty=10000
+% Bibliografické údaje: popisky zarovnané vpravo, text se může zalomit na další stranu
+\newenvironment{kdaizbib}[1]{%
+  \begin{list}{}{%
+    \settowidth{\labelwidth}{\itshape #1}%
+    \setlength{\labelsep}{1em}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{1.2ex}\setlength{\parsep}{1ex}%
+    \renewcommand{\makelabel}[1]{\hfill\itshape ##1}}%
+  \raggedright}
+  {\end{list}}
+% Zástupná stránka za chybějící PDF z KOS
+\newcommand{\kdaizplaceholder}[3]{%
+  \clearpage\thispagestyle{empty}%
+  \null\vfill
+  \begin{center}
+    \fbox{\parbox{0.8\textwidth}{\centering
+      {\Large\bfseries #1\par}\bigskip
+      #2\par\medskip
+      \texttt{#3}}}
+  \end{center}
+  \vfill\clearpage}

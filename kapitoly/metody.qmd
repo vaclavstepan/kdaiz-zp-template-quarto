@@ -1,0 +1,35 @@
+# Materiály a metody {#sec-metody}
+
+Popis použitých metod a přístrojů, včetně příkladu tabulky (@tbl-zvirata)
+a obrázku (@fig-zeslabeni). Odkazy se píší jako `@tbl-zvirata`, `@fig-zeslabeni`
+nebo `@eq-zeslabeni` a vysází se jako „tab. 2.1“, „obr. 2.1“ a „rov. 2.1“.
+Na začátku věty použijte velké písmeno: `@Fig-zeslabeni` dá „Obr. 2.1“.
+
+| zvíře   | počet |
+|:--------|------:|
+| medvědi |     8 |
+| tučňáci |    17 |
+
+: Počet zvířat jednotlivých druhů na 1\ m². Popisek je nad tabulkou. {#tbl-zvirata}
+
+Zeslabení úzkého svazku záření ve stínění popisuje vztah
+
+$$
+I(x) = I_0 \, \mathrm{e}^{-\mu x} ,
+$$ {#eq-zeslabeni}
+
+kde $\mu$ je lineární součinitel zeslabení a $x$ tloušťka stínění.
+Průběh pro několik hodnot $\mu$ ukazuje @fig-zeslabeni.
+
+![Relativní intenzita svazku v závislosti na tloušťce stínění.
+Popisek u obrázku je pod ním.](../obrazky/zeslabeni.png){#fig-zeslabeni width=80%
+fig-alt="Tři klesající exponenciální křivky relativní intenzity od 1 k nule pro součinitele zeslabení 0,2, 0,5 a 1,0 na centimetr; čím větší součinitel, tím rychlejší pokles."}
+
+Každý obrázek potřebuje alternativní text (`fig-alt`), který ho popíše
+čtenářům se čtečkou obrazovky. Bez něj šablona při překladu do PDF varuje.
+
+Číslo a jednotku oddělujte nezlomitelnou mezerou, v Markdownu zpětným
+lomítkem a mezerou: `1,5\ Gy` dá 1,5\ Gy. V PDF lze použít i balíček
+`siunitx`, například `\qty{1,5}{\milli\gray}` dá \qty{1,5}{\milli\gray};
+do HTML a Wordu šablona tyto příkazy převede na prostý text.
+Chemické značky a nuklidy se píší přes `mhchem`: `\ce{^{137}Cs}` dá \ce{^{137}Cs}.

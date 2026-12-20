@@ -1,0 +1,24 @@
+# List of Abbreviations {.unnumbered}
+
+<!-- The list of abbreviations and symbols is optional. If you do not need it,
+     delete this heading and the table; index.qmd then starts with the introduction. -->
+
+| Abbreviation | Meaning                                                        |
+|:-------------|:---------------------------------------------------------------|
+| CTU          | Czech Technical University in Prague                           |
+| FNSPE        | Faculty of Nuclear Sciences and Physical Engineering           |
+| KDAIZ        | Department of Dosimetry and Application of Ionizing Radiation  |
+| KOS          | the CTU study information system                               |
+
+# Introduction {.unnumbered #sec-introduction}
+
+The introduction gives the basic information about the thesis: the topic
+and why it was chosen, the aims of the thesis, a brief outline of the
+approach, and its assumptions or limitations. It should be brief and to the
+point, moving from the general to the specific. According to the KDAIZ
+recommendations it usually takes one page and has no sections.
+
+Together with the conclusion, it is best written after the rest of the thesis.
+
+An unnumbered heading has no number for `@sec-introduction` to show, so link
+to it with your own text, for example [in the introduction](#sec-introduction).
