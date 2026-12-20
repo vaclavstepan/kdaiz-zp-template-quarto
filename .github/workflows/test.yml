@@ -41,7 +41,7 @@ jobs:
       - name: Balíčky TeX Live
         run: |
           tlmgr update --self
-          tlmgr install biber biblatex biblatex-iso690 luavlna pdfpages siunitx mhchem \
+          tlmgr install biber biblatex biblatex-iso690 luavlna pdfpages translations siunitx mhchem \
             csquotes babel-czech babel-english hyphen-czech selnolig latex-lab tagpdf luamml
 
       - name: Poppler a Python pro notebooky

@@ -66,7 +66,7 @@ zkopíruje ukázkovou práci.
    [TeX Live](https://tug.org/texlive/) / MiKTeX, nebo menší TinyTeX:
    `quarto install tinytex`. Chybějící balíčky Quarto při prvním překladu
    doinstaluje samo. Ručně je lze doinstalovat příkazem
-   `tlmgr install biber biblatex biblatex-iso690 luavlna pdfpages siunitx mhchem csquotes babel-czech babel-english hyphen-czech selnolig latex-lab tagpdf luamml`.
+   `tlmgr install biber biblatex biblatex-iso690 luavlna pdfpages translations siunitx mhchem csquotes babel-czech babel-english hyphen-czech selnolig latex-lab tagpdf luamml`.
    Překládá se vždy **LuaLaTeXem**; XeLaTeX ani pdfLaTeX šablona nepodporuje.
 3. **Editor:** [VS Code](https://code.visualstudio.com/) nebo [Positron](https://positron.posit.co/)
    s rozšířením Quarto, případně RStudio.

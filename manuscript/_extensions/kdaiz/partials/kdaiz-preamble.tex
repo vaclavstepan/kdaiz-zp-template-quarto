@@ -6,6 +6,9 @@
 \fi
 \usepackage{luavlna}            % nezlomitelné mezery za jednopísmennými předložkami
 \usepackage{pdfpages}           % vkládání zadání a prohlášení z KOS
+% translations výslovně: siunitx ho načte jen, je-li nainstalovaný, a české překlady rozsahů
+% (\DeclareTranslation v before-title.tex) ho potřebují; chybí-li, Quarto ho tak doinstaluje
+\usepackage{translations}
 \usepackage{siunitx}            % \qty{1,5}{\gray}, \num{12345}
 \usepackage[version=4]{mhchem}  % \ce{^{137}Cs}
 % řecká písmena v \ce (β⁻, α, γ, hν) vzpřímeně z matematického písma: výchozí
