@@ -20,6 +20,10 @@ $if(kdaiz-lang-en)$
 $else$
 \sisetup{output-decimal-marker={,}}
 $endif$
+$-- jazyky úseků kromě češtiny a angličtiny: z babelových souborů .ini (viz filtr)
+$for(kdaiz-babel-provide)$
+\babelprovide[import]{$it$}
+$endfor$
 $-- babel při každém přepnutí jazyka znovu nastaví \figurename apod.; proto popisky
 $-- „Obr.“, „Tab.“ a označení „Kapitola“, „Příloha“ registrujeme v babelu pro všechny
 $-- načtené jazyky (i obrázek nebo příloha v odstavci ::: {lang=en} mají označení

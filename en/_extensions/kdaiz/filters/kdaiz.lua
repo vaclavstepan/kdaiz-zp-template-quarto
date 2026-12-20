@@ -824,13 +824,22 @@ local function prepare(meta)
     for _, b in ipairs(used_langs) do
       if b ~= main and not others:includes(b) then others:insert(b) end
     end
-    local ol, all = pandoc.MetaList({}), pandoc.MetaList({ pandoc.MetaString(main) })
+    -- čeština a angličtina se načtou ze souborů .ldf (babel-czech, babel-english); ostatní jazyky
+    -- úseků z vlastních souborů .ini babelu (\babelprovide), protože balíček babel-<jazyk> v čistém
+    -- TinyTeX chybí a Quarto ho samo nedoinstaluje (hledá např. russian.ldf, balíček má russianb.ldf)
+    local ol, prov = pandoc.MetaList({}), pandoc.MetaList({})
+    local all = pandoc.MetaList({ pandoc.MetaString(main) })
     for _, b in ipairs(others) do
-      ol:insert(pandoc.MetaString(b))
+      if b == "czech" or b == "english" then
+        ol:insert(pandoc.MetaString(b))
+      else
+        prov:insert(pandoc.MetaString(b))
+      end
       -- popisky „Obr.“: jen jazyky, které babel zná pod tímto jménem
       if b ~= "polytonicgreek" then all:insert(pandoc.MetaString(b)) end
     end
     meta["babel-otherlangs"] = ol
+    meta["kdaiz-babel-provide"] = prov
     meta["kdaiz-babel-langs"] = all
     -- jazyky v jiném písmu než latinka: výchozí písmo šablony jejich znaky nemá
     local nonlatin = pandoc.List()
