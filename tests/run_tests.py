@@ -704,17 +704,22 @@ def edge_project(tmp, name, front="", body="", yml_edit=None, subdir=None):
 
 
 def case_edge(tmp, c):
+    def ok(rc, log, msg):
+        c.check(rc == 0, msg)
+        if rc != 0:
+            c.notes.append(log[-1500:])
+
     # citace jinak než přes biblatex: PDF se musí přeložit
     # (citeproc: ISO 690 z CSL jako ve Wordu; natbib: číselně)
     for method, want in [("citeproc", "KNUTH"), ("natbib", "Citace [1]")]:
         proj, f = edge_project(tmp, f"edge-{method}", front=f"cite-method: {method}\n")
         rc, log = render(proj, "kdaiz-pdf", file=f)
-        c.check(rc == 0, f"cite-method: {method} skončilo chybou {rc}")
+        ok(rc, log, f"cite-method: {method} skončilo chybou {rc}")
         if (proj / "doc.pdf").exists():
             c.contains(pdf_text(proj / "doc.pdf"), want, f"PDF (cite-method: {method})")
     proj, f = edge_project(tmp, "edge-biblatex")
     rc, log = render(proj, "kdaiz-pdf", file=f)
-    c.check(rc == 0, f"biblatex skončil chybou {rc}")
+    ok(rc, log, f"biblatex skončil chybou {rc}")
     if (proj / "doc.pdf").exists():
         t = pdf_text(proj / "doc.pdf")
         c.contains(t, "[viz 1, s. 3; 2, s. 7]", "PDF (více citací s upřesněním)")
@@ -724,7 +729,7 @@ def case_edge(tmp, c):
     # polytonická řečtina (babel ji zná pod jiným jménem)
     proj, f = edge_project(tmp, "edge-greek", body="Text [λόγος]{lang=el-polyton}.")
     rc, log = render(proj, "kdaiz-pdf", file=f)
-    c.check(rc == 0, f"lang=el-polyton skončilo chybou {rc}")
+    ok(rc, log, f"lang=el-polyton skončilo chybou {rc}")
     c.contains(log, "jiným písmem než latinkou", "log (řečtina)")
     # dokument v podadresáři, autor zapsaný jako v Quartu, víceřádkové údaje
     def shapes(y):
@@ -734,7 +739,7 @@ def case_edge(tmp, c):
         return y.replace("declaration: dokumenty/chybi.pdf", "declaration: dokumenty/_zadani_.pdf")
     proj, f = edge_project(tmp, "edge-sub", yml_edit=shapes, subdir="kap")
     rc, log = render(proj, "kdaiz-pdf", file=f)
-    c.check(rc == 0, f"dokument v podadresáři skončil chybou {rc}")
+    ok(rc, log, f"dokument v podadresáři skončil chybou {rc}")
     c.lacks(log, "nebyl nalezen", "log (PDF z KOS vůči kořeni projektu)")
     pdf = proj / "kap" / "doc.pdf"
     if pdf.exists():
@@ -748,14 +753,14 @@ def case_edge(tmp, c):
     # chybný zápis jednotky na webu: varování, že zmizí i text za ním
     proj, f = edge_project(tmp, "edge-mal", body="Před \\qty{1.5} y z.\n\nDalší odstavec.")
     rc, log = render(proj, "kdaiz-html", file=f)
-    c.check(rc == 0, f"HTML s chybným zápisem skončilo chybou {rc}")
+    ok(rc, log, f"HTML s chybným zápisem skončilo chybou {rc}")
     c.contains(log, "zmizí i text za ním", "log (chybný zápis)")
     # přílohy na webu: jen první má .appendix, pořadí zůstává; \appendixname není \appendix
     apx = ("```{=latex}\n\\renewcommand{\\appendixname}{Příloha}\n```\n\n# Teorie\n\nT.\n\n"
            "# První {.appendix}\n\nA.\n\n# Druhá\n\nB.\n")
     proj, f = edge_project(tmp, "edge-apx", body=apx)
     rc, log = render(proj, "kdaiz-html", file=f)
-    c.check(rc == 0, f"HTML s přílohami skončilo chybou {rc}")
+    ok(rc, log, f"HTML s přílohami skončilo chybou {rc}")
     if (proj / "doc.html").exists():
         t = html_text(proj / "doc.html")
         a, b = t.find("Příloha A — První"), t.find("Příloha B — Druhá")
@@ -769,7 +774,7 @@ def case_edge(tmp, c):
         return y.replace("  year: 2026\n", '  year: 2026\n  academic-year: "2025/2026"\n')
     proj, f = edge_project(tmp, "edge-title", yml_edit=long_sub)
     rc, log = render(proj, "kdaiz-pdf", file=f)
-    c.check(rc == 0, f"dlouhý podnázev skončil chybou {rc}")
+    ok(rc, log, f"dlouhý podnázev skončil chybou {rc}")
     c.contains(log, "nevejde na jednu stranu", "log (dlouhý titulní list)")
     c.contains(log, "kdaiz.academic-year se neuvádí", "log (akademický rok)")
     c.lacks(log, "neznámý údaj", "log (akademický rok není překlep)")
@@ -787,7 +792,7 @@ def case_edge(tmp, c):
         return y.replace('  title-en: "Thesis title"\n', '  title-en: "Thesis title"\n  subtitle-en: "Only English"\n')
     proj, f = edge_project(tmp, "edge-gaps", yml_edit=gaps)
     rc, log = render(proj, "kdaiz-pdf", file=f)
-    c.check(rc == 0, f"chybějící údaje: render skončil chybou {rc}")
+    ok(rc, log, f"chybějící údaje: render skončil chybou {rc}")
     for s in ["chybí kdaiz.type", "chybí povinný údaj „kdaiz.programme-cs“", "ne akademický rok",
               "chybí specializace", "podnázev je uveden jen anglicky"]:
         c.contains(log, s, "log (chybějící údaje)")
@@ -811,7 +816,7 @@ def case_edge(tmp, c):
                          "  keywords-en:\n    - dosimetry\n    - \\ce{^{60}Co}\n    - ionizing radiation\n")
     proj, f = edge_project(tmp, "edge-kw", yml_edit=kw_tex)
     rc, log = render(proj, "kdaiz-pdf", file=f)
-    c.check(rc == 0, f"klíčová slova s LaTeXem: render skončil chybou {rc}")
+    ok(rc, log, f"klíčová slova s LaTeXem: render skončil chybou {rc}")
     c.lacks(log, "chybí povinný údaj „kdaiz.keywords", "log (klíčová slova s LaTeXem)")
     if (proj / "doc.pdf").exists():
         pp = pdf_pages(proj / "doc.pdf")
