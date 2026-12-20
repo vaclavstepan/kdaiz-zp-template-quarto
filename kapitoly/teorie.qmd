@@ -40,9 +40,10 @@ přímo na místě, například poznámkou v popisku obrázku „Vygenerováno n
 text nebo navrhl jeho osnovu, uveďte, který nástroj a k čemu jste použili;
 Rámcová pravidla (čl. 4.1) to požadují v seznamu použitého softwaru, v této
 šabloně k tomu slouží prohlášení o využití UI (`ai-statement` v `prace.yml`).
-Pouhou kontrolu gramatiky v práci uvádět nemusíte. Při jakémkoli použití UI,
-i jen k přeformulování, zvolte v prohlášení v KOS, že jste nástroje UI použili
-(MP ČVUT V05 čl. 5.11 a příloha 4).
+Použití UI jen ke kontrole gramatiky podle Rámcových pravidel (čl. 4.1) uvádět
+nemusíte, ani v práci, ani v prohlášení v KOS. Při každém jiném použití UI,
+i jen k přeformulování textu, zvolte v prohlášení v KOS, že jste nástroje UI
+použili (MP ČVUT V05 čl. 5.11 a příloha 4).
 
 ### Příprava obrázků {#sec-obrazky}
 

@@ -35,9 +35,10 @@ code) where it appears, e.g. with a note in the figure caption "Generated with â
 or suggested its outline, state which tool you used and for what; the Framework
 Rules (art. 4.1) require this in the list of software used, and in this
 template the statement on the use of AI tools serves that purpose
-(`ai-statement` in `prace.yml`). A mere grammar check need not be mentioned in
-the thesis. Whenever you have used AI tools, even just for rewording, select in
-the KOS declaration that you used them (MP V05 art. 5.11 and Annex 4).
+(`ai-statement` in `prace.yml`). Under the Framework Rules (art. 4.1), using
+AI only to check grammar need not be stated in either the thesis or the KOS
+declaration. For any other use of AI tools, even just for rewording, select
+in the KOS declaration that you used them (MP V05 art. 5.11 and Annex 4).
 
 ### Preparing Figures {#sec-figures}
 

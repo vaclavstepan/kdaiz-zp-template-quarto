@@ -65,8 +65,9 @@ kdaiz:
   # (which tools, for what, in which parts; CTU guideline No. 2/2024 art. 6.4).
   # It also serves as the list of software used required by the CTU Framework
   # Rules for the Use of AI (art. 4.1). Without it, it is presumed that you did not
-  # use AI tools (art. 6.4), so include it if you used them. The mandatory
-  # declaration is signed in KOS.
+  # use AI tools (art. 6.4), so include it if you used them for anything beyond a
+  # grammar check (which the Framework Rules do not require you to state). The
+  # mandatory declaration is signed in KOS.
   # ai-statement: |
   #   I used the tool … (version …) to reword my own text in chapters 1 and 2
   #   and to suggest the outline of chapter 3. I have checked all outputs and
@@ -81,7 +82,8 @@ kdaiz:
   # Declaration of independent work and use of AI tools, signed in and downloaded
   # from KOS (in English for a thesis written in English). For a research project,
   # your own signed declaration (KOS does not generate one); the FNSPE Study Rules,
-  # art. 7(7), require it for research projects too.
+  # art. 7(7), require it for research projects too. Use Annex 4 of the CTU
+  # guideline MP V05 as a model, including the statement on (not) using AI tools.
   declaration: documents/declaration.pdf
 
   # The printed copy must match the PDF in KOS (CTU guideline MP V05 art. 5.5,

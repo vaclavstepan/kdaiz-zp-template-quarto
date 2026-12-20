@@ -58,7 +58,8 @@ kdaiz:
   # v práci (které nástroje, k čemu a ve kterých částech; MP č. 2/2024 čl. 6.4).
   # Slouží i jako seznam použitého softwaru podle Rámcových pravidel používání UI
   # na ČVUT (čl. 4.1). Bez něj se má za to, že jste nástroje UI nepoužili (čl. 6.4),
-  # proto ho při použití UI uveďte. Povinné prohlášení podepisujete v KOS.
+  # proto ho uveďte, použili-li jste UI k něčemu jinému než ke kontrole gramatiky
+  # (tu podle Rámcových pravidel uvádět nemusíte). Povinné prohlášení podepisujete v KOS.
   # ai-statement: |
   #   Při přípravě této práce jsem použil(a) nástroj … (verze …) k přeformulování
   #   vlastního textu v kapitolách 1 a 2 a k návrhu osnovy kapitoly 3. Všechny
@@ -72,7 +73,8 @@ kdaiz:
     # - dokumenty/zmenovy-formular.pdf
   # Prohlášení o samostatném zpracování a použití nástrojů UI, podepsané a stažené z KOS.
   # U výzkumného úkolu vlastní podepsané prohlášení (KOS ho negeneruje); Zásady studia
-  # FJFI čl. 7 odst. 7 ho vyžadují i u VÚ.
+  # FJFI čl. 7 odst. 7 ho vyžadují i u VÚ. Vzorem je Příloha 4 MP ČVUT V05, včetně
+  # prohlášení o použití, nebo nepoužití nástrojů UI.
   declaration: dokumenty/prohlaseni.pdf
 
   # Tištěná verze musí být obsahově shodná s PDF v KOS (MP ČVUT V05 čl. 5.5, 5.6 b)):
